@@ -490,3 +490,145 @@
     padding: 18px;
   }
 }
+
+/* Course Creation Modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 40, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.course-modal {
+  background: white;
+  width: 100%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin: 0 0 7px;
+  color: #302942;
+}
+
+.modal-header p {
+  margin: 0;
+  color: #898397;
+  font-size: 13px;
+}
+
+.close-btn {
+  border: none;
+  background: #f3f0f8;
+  border-radius: 8px;
+  font-size: 23px;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+  flex: 1;
+}
+
+.form-group label {
+  color: #514963;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input:not([type="checkbox"]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e5e0ed;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #8b5cf6;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group input {
+  accent-color: #8b5cf6;
+}
+
+.checkbox-group label {
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background: #f1eef5;
+  color: #625b70;
+}
+
+.btn-save {
+  background: #8b5cf6;
+  color: white;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-error {
+  color: #dc4444;
+  font-size: 13px;
+}
+
+.success-message {
+  background: #e9f8ef;
+  color: #16834a;
+  padding: 13px 18px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
