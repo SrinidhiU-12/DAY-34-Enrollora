@@ -632,3 +632,32 @@
   border-radius: 8px;
   font-weight: 600;
 }
+.btn-edit,
+.btn-deactivate {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin-right: 6px;
+}
+
+.btn-edit {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.btn-edit:hover {
+  background-color: #d2e3fc;
+}
+
+.btn-deactivate {
+  background-color: #fdeaea;
+  color: #d93025;
+}
+
+.btn-deactivate:hover {
+  background-color: #f8d7da;
+}
