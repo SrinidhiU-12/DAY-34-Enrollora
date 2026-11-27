@@ -3,9 +3,13 @@
     <div>
       <span class="eyebrow">MY LEARNING</span>
       <h1>My Enrollments</h1>
-      <p>View courses you are currently enrolled in.</p>
+      <p>View your enrolled courses and manage cancellation requests.</p>
     </div>
   </div>
+
+  @if (successMessage()) {
+    <div class="success-message">{{ successMessage() }}</div>
+  }
 
   @if (isLoading()) {
     <div class="state-card">
@@ -34,6 +38,7 @@
               <th>Course</th>
               <th>Enrollment Date</th>
               <th>Status</th>
+              <th>Cancellation</th>
             </tr>
           </thead>
           <tbody>
@@ -60,6 +65,29 @@
                     {{ statusLabel(enrollment.status) }}
                   </span>
                 </td>
+                <td>
+                  @if (cancellationFor(enrollment.enrollmentId); as request) {
+                    <span class="status-badge"
+                      [class.active]="request.status === 1"
+                      [class.cancelled]="request.status === 2"
+                    >
+                      {{ cancellationStatusLabel(request.status) }}
+                    </span>
+                    @if (request.status === 2 && enrollment.status === 1) {
+                      <button class="retry-btn"
+                        (click)="openCancellationForm(enrollment.enrollmentId)">
+                        Request Again
+                      </button>
+                    }
+                  } @else if (enrollment.status === 1) {
+                    <button class="retry-btn"
+                      (click)="openCancellationForm(enrollment.enrollmentId)">
+                      Request Cancellation
+                    </button>
+                  } @else {
+                    <span>—</span>
+                  }
+                </td>
               </tr>
             }
           </tbody>
@@ -73,13 +101,40 @@
         <div>
           <button (click)="previousPage()" [disabled]="pageNumber() === 1">Previous</button>
           <span class="current-page">{{ pageNumber() }} / {{ totalPages() }}</span>
-          <button
-            (click)="nextPage()"
-            [disabled]="pageNumber() >= totalPages()"
-          >
-            Next
-          </button>
+          <button (click)="nextPage()" [disabled]="pageNumber() >= totalPages()">Next</button>
         </div>
+      </div>
+    </div>
+  }
+
+  @if (selectedEnrollmentId() !== null) {
+    <div class="cancellation-form-card">
+      <h2>Request Course Cancellation</h2>
+      <p>Enter the reason for cancelling this enrollment.</p>
+
+      <textarea
+        rows="4"
+        maxlength="1000"
+        [value]="reason()"
+        (input)="reason.set($any($event.target).value)"
+        placeholder="Enter your reason..."
+      ></textarea>
+
+      <small>{{ reason().length }} / 1000 characters</small>
+
+      @if (cancellationError()) {
+        <p class="error-message">{{ cancellationError() }}</p>
+      }
+
+      <div class="form-actions">
+        <button class="retry-btn" (click)="closeCancellationForm()"
+          [disabled]="isSubmitting()">
+          Cancel
+        </button>
+        <button class="retry-btn" (click)="submitCancellationRequest()"
+          [disabled]="isSubmitting() || !reason().trim()">
+          {{ isSubmitting() ? 'Submitting...' : 'Submit Request' }}
+        </button>
       </div>
     </div>
   }

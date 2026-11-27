@@ -1,0 +1,111 @@
+<div class="enrollment-page">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ENROLLMENT MANAGEMENT</span>
+      <h1>Cancellation Requests</h1>
+      <p>Review and manage student course cancellation requests.</p>
+    </div>
+  </div>
+
+  @if (successMessage()) {
+    <div class="success-message">{{ successMessage() }}</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+
+  <div class="filter-bar">
+    <label for="statusFilter">Filter by status</label>
+    <select id="statusFilter" [value]="status() ?? ''"
+      (change)="setStatus($any($event.target).value)">
+      <option value="">All Requests</option>
+      <option value="0">Pending</option>
+      <option value="1">Approved</option>
+      <option value="2">Rejected</option>
+    </select>
+  </div>
+
+  @if (isLoading()) {
+    <div class="state-card">
+      <div class="loader"></div>
+      <p>Loading cancellation requests...</p>
+    </div>
+  } @else if (requests().length === 0) {
+    <div class="state-card">
+      <h3>No cancellation requests found</h3>
+      <p>There are no requests matching this filter.</p>
+    </div>
+  } @else {
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Reason</th>
+              <th>Requested At</th>
+              <th>Status</th>
+              <th>Admin Review</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (request of requests(); track request.cancellationRequestId) {
+              <tr>
+                <td>
+                  <strong>{{ request.studentName }}</strong>
+                  <small>{{ request.studentEmail }}</small>
+                </td>
+                <td>{{ request.courseName }}</td>
+                <td>{{ request.reason }}</td>
+                <td>{{ request.requestedAt | date: 'dd MMM yyyy, hh:mm a' }}</td>
+                <td>
+                  <span class="status-badge"
+                    [class.active]="request.status === CancellationStatus.Approved"
+                    [class.cancelled]="request.status === CancellationStatus.Rejected">
+                    {{ statusLabel(request.status) }}
+                  </span>
+                </td>
+                <td>
+                  @if (request.status === CancellationStatus.Pending) {
+                    <textarea rows="2"
+                      [value]="remarks()[request.cancellationRequestId] || ''"
+                      (input)="updateRemarks(request.cancellationRequestId, $any($event.target).value)"
+                      placeholder="Optional admin remarks"></textarea>
+                    <div class="form-actions">
+                      <button class="approve-btn"
+                        [disabled]="processingId() !== null"
+                        (click)="review(request.cancellationRequestId, true)">
+                        {{ processingId() === request.cancellationRequestId ? 'Processing...' : 'Approve' }}
+                      </button>
+                      <button class="reject-btn"
+                        [disabled]="processingId() !== null"
+                        (click)="review(request.cancellationRequestId, false)">
+                        Reject
+                      </button>
+                    </div>
+                  } @else {
+                    <span>{{ request.adminRemarks || 'No remarks' }}</span>
+                    @if (request.reviewedAt) {
+                      <small>Reviewed: {{ request.reviewedAt | date: 'dd MMM yyyy' }}</small>
+                    }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span>Showing {{ requests().length }} of {{ totalRecords() }} requests</span>
+        <div>
+          <button (click)="previousPage()" [disabled]="pageNumber() === 1">Previous</button>
+          <span class="current-page">{{ pageNumber() }} / {{ totalPages() }}</span>
+          <button (click)="nextPage()" [disabled]="pageNumber() >= totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
